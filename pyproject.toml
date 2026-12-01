@@ -1,0 +1,32 @@
+[project]
+name = "steam-mcp"
+version = "0.1.0"
+description = "MCP server (and CLI) that gives an AI agent the whole Steam surface a game studio uses: store, reviews, players, news, discussions, PICS live builds, SteamPipe uploads, the publisher Web API (builds, branches, ownership, achievements, leaderboards, sales) with keys that never leave their allowlisted server."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "IndigoWare" }]
+requires-python = ">=3.11"
+keywords = ["steam", "steamworks", "steam web api", "steamcmd", "steampipe", "mcp", "model context protocol", "claude", "game development"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Games/Entertainment",
+]
+dependencies = [
+    "mcp>=2.3,<3",
+    "httpx2>=2.17",
+]
+
+[project.scripts]
+steam-mcp = "steam_mcp.server:main"
+steamctl = "steam_mcp.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["uv_build>=0.12.0,<0.13.0"]
+build-backend = "uv_build"
