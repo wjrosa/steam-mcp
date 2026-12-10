@@ -1,5 +1,7 @@
 ﻿# steam-mcp
 
+[![wjrosa/steam-mcp MCP server](https://glama.ai/mcp/servers/wjrosa/steam-mcp/badges/score.svg)](https://glama.ai/mcp/servers/wjrosa/steam-mcp)
+
 An [MCP](https://modelcontextprotocol.io) server (and a CLI, `steamctl`) that gives an AI agent the
 Steam surface a game studio actually uses: store data, reviews, current players, news, community
 discussions, the build each branch **really** serves, builds and branches, players, achievements,
@@ -123,6 +125,13 @@ CLI: `steamctl list`, `steamctl <tool> name=value ...` or `steamctl <tool> '{"js
 Steam has no Web API for posting announcements/events, replying in discussions, responding to
 reviews, editing the store page, discounts, wishlist or UTM reports. Those stay browser jobs;
 `steamworks_links` and `steamworks_browser_lock` help an agent do them one at a time.
+
+## Listed on Glama
+
+[![wjrosa/steam-mcp MCP server](https://glama.ai/mcp/servers/wjrosa/steam-mcp/badges/card.svg)](https://glama.ai/mcp/servers/wjrosa/steam-mcp)
+
+steam-mcp is listed in the [Glama MCP server directory](https://glama.ai/mcp/servers/wjrosa/steam-mcp): browse its tools and check its
+quality score there before you install it.
 
 ## License
 
