@@ -76,7 +76,14 @@ def _run_local(kp: config.KeyProfile, reqs: list[dict]) -> list[dict]:
 
 
 # --------------------------------------------------------------------------- ssh transport
-_PS_BOOT = "$s=[Console]::In.ReadToEnd().TrimStart([char]0xFEFF); & ([scriptblock]::Create($s))"
+# The script arrives on stdin. Bound the read: when the local ssh dies mid-call (timeout, the client
+# closing), the remote cmd.exe can keep the pipe open and an unbounded ReadToEnd waits forever.
+# One box collected 132 such idle shells in 11 days (~6.6 GB of commit).
+# ([Console]::In.ReadToEndAsync blocks like ReadToEnd in PowerShell 5.1, so read the raw stream.)
+_PS_BOOT = ("$i=[Console]::OpenStandardInput(); $m=New-Object IO.MemoryStream; $b=New-Object byte[] 65536; "
+            "while ($true) { $t=$i.ReadAsync($b,0,65536); if (-not $t.Wait(120000)) { exit 3 }; "
+            "if ($t.Result -le 0) { break }; $m.Write($b,0,$t.Result) }; "
+            "$s=[Text.Encoding]::UTF8.GetString($m.ToArray()).TrimStart([char]0xFEFF); & ([scriptblock]::Create($s))")
 
 _PS_SCRIPT = r"""
 $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'
